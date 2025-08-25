@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expenses Manager</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#"><i class="bi bi-wallet2"></i> Expenses Manager</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#" data-section="home"><i class="bi bi-house"></i> Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-section="categories"><i class="bi bi-tags"></i> Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-section="transactions"><i class="bi bi-table"></i> Transactions</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <h2 class="text-center mb-4">💰 Expenses Manager</h2>
+
+    <!-- ========== Home (Summary Cards) ========== -->
+    <section id="homeSection">
+      <div class="row mb-4">
+        <div class="col-md-4">
+          <div class="card text-white bg-success shadow-sm">
+            <div class="card-body">
+              <h5><i class="bi bi-cash-stack"></i> Income</h5>
+              <h3 id="totalIncome">$0.00</h3>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card text-white bg-danger shadow-sm">
+            <div class="card-body">
+              <h5><i class="bi bi-cash"></i> Expenses</h5>
+              <h3 id="totalExpense">$0.00</h3>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card text-white bg-primary shadow-sm">
+            <div class="card-body">
+              <h5><i class="bi bi-wallet2"></i> Balance</h5>
+              <h3 id="totalBalance">$0.00</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Categories CRUD ========== -->
+    <section id="categoriesSection" class="d-none">
+      <!-- Add Category -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <h5><i class="bi bi-tags"></i> Add Category</h5>
+          <div class="input-group">
+            <input type="text" id="categoryInput" class="form-control" placeholder="Enter category">
+            <button class="btn btn-primary" id="addCategoryBtn"><i class="bi bi-plus-circle"></i> Add</button>
+          </div>
+        </div>
+      </div>
+      <!-- Categories List -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <h5><i class="bi bi-list-ul"></i> Categories</h5>
+          <ul id="categoryList" class="list-group"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Transactions CRUD ========== -->
+    <section id="transactionsSection" class="d-none">
+      <!-- Add Transaction -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <h5><i class="bi bi-wallet2"></i> Add Transaction</h5>
+          <div class="row g-2">
+            <div class="col-md-3">
+              <input type="text" id="transactionDesc" class="form-control" placeholder="Description">
+            </div>
+            <div class="col-md-2">
+              <input type="number" id="transactionAmount" class="form-control" placeholder="Amount">
+            </div>
+            <div class="col-md-3">
+              <select id="transactionCategory" class="form-select">
+                <option value="">Select Category</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <select id="transactionType" class="form-select">
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
+            <div class="col-md-2 d-grid">
+              <button class="btn btn-success" id="addTransactionBtn"><i class="bi bi-plus-lg"></i> Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Transactions Table -->
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5><i class="bi bi-table"></i> Transactions</h5>
+          <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+              <tr>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="transactionTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Simple menu switcher
+    const navLinks = document.querySelectorAll(".nav-link");
+    const sections = {
+      home: document.getElementById("homeSection"),
+      categories: document.getElementById("categoriesSection"),
+      transactions: document.getElementById("transactionsSection"),
+    };
+
+    navLinks.forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        // Remove active class from all links
+        navLinks.forEach(l => l.classList.remove("active"));
+        link.classList.add("active");
+
+        // Hide all sections
+        Object.values(sections).forEach(sec => sec.classList.add("d-none"));
+        // Show the selected section
+        const sectionId = link.dataset.section;
+        sections[sectionId].classList.remove("d-none");
+      });
+    });
+  </script>
+</body>
+</html>
